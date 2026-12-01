@@ -155,8 +155,7 @@ backend, and serves the production build through FastAPI on one public URL.
 - Environment: set `ENVIRONMENT=production` to enable per-browser session
   isolation; demo data stays available without an account.
 
-Live demo: deploy using the Render blueprint above, then update this line with
-the public URL.
+Live demo: https://data-analytics-hub.onrender.com
 
 ## Known limitations
 
@@ -165,6 +164,9 @@ the public URL.
 - Saved dashboards and reports are tied to dataset versions.
 - Forecasting is a linear trend with optional seasonality.
 - Recommendations are rule-based and bounded to the strongest evidence.
+- Free hosting limitations: the Render free tier uses ephemeral storage, so
+  uploaded datasets and saved dashboards/reports reset on restart or redeploy;
+  the service may also cold-start after inactivity.
 
 ## Licences
 
