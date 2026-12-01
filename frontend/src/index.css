@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces — the page itself stays pure white */
+    --background: 0 0% 100%;
+    --foreground: 215 28% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Brand — Deep Emerald #087857 */
+    --primary: 162 88% 25%;
+    --primary-foreground: 0 0% 100%;
+    /* Soft selected surface #DDF5E9 */
+    --primary-soft: 150 55% 91%;
+
+    /* Neutral controls */
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 222 47% 20%;
+    --muted: 210 30% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 150 55% 91%;
+    --accent-foreground: 162 88% 22%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Visible grey hairlines so white cards never blend into the page */
+    --border: 213 27% 84%;
+    --input: 213 24% 78%;
+    --ring: 162 88% 25%;
+
+    /* Sidebar — Deep Teal + Mint, scoped to the navigation surface */
+    --sidebar: 183.1 56.9% 20%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-muted: 0 0% 100%;
+    --sidebar-heading: 0 0% 100%;
+    --sidebar-accent: 174.4 62.7% 40%;
+    --sidebar-active-text: 0 0% 100%;
+    --sidebar-active-accent: 174.4 62.7% 40%;
+    --sidebar-hover: 184.3 52.2% 26.3%;
+    --sidebar-border: 183 40% 28%;
+    --sidebar-brand: 174.4 62.7% 40%;
+    --sidebar-brand-hover: 174.4 62.7% 34%;
+
+    /* Chart panels — tinted #E8EDF3 with a dark #475569 edge */
+    --panel: 213 31% 93%;
+    --panel-border: 215 19% 35%;
+    --panel-foreground: 215 28% 17%;
+
+    /* Pastel KPI surfaces with their own high-contrast ink */
+    --kpi-border: 215 20% 65%;
+    --kpi-revenue-surface: 214 95% 93%;
+    --kpi-revenue-ink: 226 71% 33%;
+    --kpi-orders-surface: 141 79% 93%;
+    --kpi-orders-ink: 143 64% 24%;
+    --kpi-customers-surface: 269 100% 95%;
+    --kpi-customers-ink: 272 72% 39%;
+    --kpi-conversion-surface: 30 100% 92%;
+    --kpi-conversion-ink: 17 76% 34%;
+
+    /* Data visualisation palette — distinguishable, not all green */
+    --chart-1: 221 83% 53%;
+    --chart-2: 175 84% 32%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 262 83% 58%;
+    --chart-5: 199 89% 48%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Visible, consistent keyboard focus everywhere */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring/60 ring-offset-2 ring-offset-background;
+  }
+
+  /* Slim, unobtrusive scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(214 20% 82%) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full border-[3px] border-solid border-transparent bg-slate-300 bg-clip-content;
+  }
+}
+
+@layer components {
+  /* Shared page scaffolding */
+  .page-container {
+    @apply mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-foreground lg:text-[1.7rem];
+  }
+
+  .page-subtitle {
+    @apply mt-1 text-sm text-muted-foreground;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold text-slate-900;
+  }
+
+  /* Sidebar navigation items */
+  .nav-link {
+    @apply flex h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground
+      transition-colors duration-150 hover:bg-sidebar-hover hover:text-sidebar-foreground;
+  }
+
+  .nav-link-active {
+    @apply bg-sidebar-accent font-semibold text-sidebar-active-text shadow-sm;
+  }
+
+  .nav-link-active:hover {
+    @apply bg-sidebar-accent text-sidebar-active-text;
+  }
+
+  /* Thin, visible vertical scrollbar for the sidebar navigation. */
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #8AB8B5 #164D50;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: #164D50;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #8AB8B5;
+    border-radius: 9999px;
+    border: 0;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: #B5D8D5;
+  }
+
+  /* KPI card accent chip */
+  .kpi-icon {
+    @apply grid size-10 shrink-0 place-items-center rounded-lg bg-white/60;
+  }
+
+  .demo-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1
+      text-[11px] font-semibold uppercase tracking-wide text-amber-800;
+  }
+
+  /* Tinted dashboard panels (charts) */
+  .panel-surface {
+    @apply border border-panel-border bg-panel text-panel-foreground shadow-card;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Reserve height for chart skeletons so layout does not jump */
+  .chart-placeholder {
+    @apply grid place-items-center rounded-lg bg-muted/60 text-sm text-muted-foreground;
+  }
+}
+
+@keyframes notification-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes notification-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+}
+
+.toast-enter {
+  animation: notification-in 180ms ease-out both;
+}
+
+.toast-leave {
+  animation: notification-out 150ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-enter,
+  .toast-leave {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+}

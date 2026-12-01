@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.uvicorn.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local dataset library: SQLite metadata, original uploads and cleaned copies.
+data/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: data-analytics-hub
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: .
+    buildCommand: cd frontend && npm ci && npm run build && cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: ENVIRONMENT
+        value: production
+      - key: DATA_DIR
+        value: /tmp/data-analytics-hub
+      - key: CORS_ORIGINS
+        value: https://data-analytics-hub.onrender.com
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: MAX_SAVED_DATASETS
+        value: "25"
+      - key: MAX_DATASET_ROWS
+        value: "50000"
